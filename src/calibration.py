@@ -55,3 +55,23 @@ def compute_calibration_curve_points(
         y_true, y_prob, n_bins=n_bins, strategy="uniform"
     )
     return prob_true, prob_pred
+
+
+def prior_shift_recalibrate(
+    y_prob: np.ndarray,
+    pi_train: float,
+    pi_target: float,
+) -> np.ndarray:
+    """Apply Bayes-rule prior-odds adjustment for target-site prevalence shift.
+
+    Used as an oracle sensitivity analysis (assuming target prevalence is known)
+    to decompose calibration error into prevalence shift vs. covariate/concept shift.
+    """
+    p = np.clip(np.asarray(y_prob, dtype=float), 1e-6, 1.0 - 1e-6)
+    pi_tr = float(np.clip(pi_train, 1e-6, 1.0 - 1e-6))
+    pi_te = float(np.clip(pi_target, 1e-6, 1.0 - 1e-6))
+
+    logit_p = np.log(p / (1.0 - p))
+    shift = np.log(pi_te / (1.0 - pi_te)) - np.log(pi_tr / (1.0 - pi_tr))
+    adj_logit = logit_p + shift
+    return 1.0 / (1.0 + np.exp(-adj_logit))

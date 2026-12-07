@@ -194,3 +194,50 @@ def bootstrap_multi_metric_ci(
         else:
             out[m] = (float(np.quantile(vals[m], alpha)), float(np.quantile(vals[m], 1.0 - alpha)))
     return out
+
+
+def paired_bootstrap_diff(
+    y_true: np.ndarray,
+    y_prob_a: np.ndarray,
+    y_prob_b: np.ndarray,
+    metric_name: str = "roc_auc",
+    n_boot: int = 1000,
+    confidence: float = 0.95,
+    seed: int = 42,
+) -> dict[str, float]:
+    """Paired bootstrap test for metric difference (Model A - Model B)."""
+    yt = np.asarray(y_true, dtype=int)
+    pa = np.asarray(y_prob_a, dtype=float)
+    pb = np.asarray(y_prob_b, dtype=float)
+    n = len(yt)
+    if n < 20 or len(np.unique(yt)) < 2:
+        return {"diff": float("nan"), "ci_low": float("nan"), "ci_high": float("nan"), "p_value": float("nan")}
+
+    def _score(y: np.ndarray, p: np.ndarray) -> float:
+        if metric_name == "roc_auc":
+            return float(roc_auc_score(y, p))
+        if metric_name == "brier_score":
+            return float(brier_score_loss(y, p))
+        if metric_name == "pr_auc":
+            return float(average_precision_score(y, p))
+        raise ValueError(f"Unsupported metric_name: {metric_name}")
+
+    obs_diff = _score(yt, pa) - _score(yt, pb)
+    rng = np.random.default_rng(seed)
+    diffs: list[float] = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, n, size=n)
+        y_b = yt[idx]
+        if len(np.unique(y_b)) < 2:
+            continue
+        diffs.append(_score(y_b, pa[idx]) - _score(y_b, pb[idx]))
+
+    arr = np.asarray(diffs, dtype=float)
+    alpha = (1.0 - confidence) / 2.0
+    p_two_sided = float(2.0 * min(np.mean(arr <= 0), np.mean(arr >= 0)))
+    return {
+        "diff": float(obs_diff),
+        "ci_low": float(np.quantile(arr, alpha)),
+        "ci_high": float(np.quantile(arr, 1.0 - alpha)),
+        "p_value": min(1.0, p_two_sided),
+    }

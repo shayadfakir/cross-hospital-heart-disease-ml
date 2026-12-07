@@ -1,0 +1,10 @@
+model_a,model_b,metric,diff_a_minus_b,ci_low,ci_high,p_value
+logistic_regression,hist_gradient_boosting,roc_auc,0.0065,-0.0077,0.0195,0.34
+logistic_regression,hist_gradient_boosting,pr_auc,0.0203,0.0036,0.0372,0.016
+logistic_regression,hist_gradient_boosting,brier_score,-0.001,-0.0077,0.0062,0.766
+logistic_regression,random_forest,roc_auc,0.0111,0.0,0.0218,0.05
+logistic_regression,random_forest,pr_auc,0.0238,0.0043,0.0422,0.016
+logistic_regression,random_forest,brier_score,-0.0061,-0.0111,-0.0008,0.028
+logistic_regression,xgboost,roc_auc,0.0205,0.0041,0.0355,0.012
+logistic_regression,xgboost,pr_auc,0.0393,0.019,0.0608,0.0
+logistic_regression,xgboost,brier_score,-0.0089,-0.0162,-0.0009,0.02

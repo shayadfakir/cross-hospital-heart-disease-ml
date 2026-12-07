@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.download_data import download_uci_heart_disease
+from scripts.run_advanced_analysis import run_advanced_analyses
 from scripts.validate_data import validate_and_export
 from src.data_loader import load_all_hospitals
 from src.explainability import run_explainability_analysis
@@ -159,6 +160,10 @@ def main(force: bool = False) -> None:
         logger.info("Stage 8/9: Running Exploratory Subgroup Analysis")
         subgroup_df = run_subgroup_analysis(loho_preds, cfg)
         subgroup_df.to_csv(subgroup_path, index=False)
+
+    # Stage 8b: Prevalence-Shift Recalibration Sensitivity & Paired Bootstrap Tests
+    logger.info("Stage 8b/9: Running Prevalence-Shift Sensitivity & Paired Bootstrap Tests")
+    run_advanced_analyses()
 
     # Stage 9: Publication-quality Figures
     logger.info("Stage 9/9: Generating publication-quality PNG & PDF figures")

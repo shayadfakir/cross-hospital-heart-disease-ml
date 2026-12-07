@@ -63,9 +63,17 @@ flowchart LR
 | **HistGradientBoosting** | 0.897 ± 0.037 | 0.794 ± 0.079 | 0.180 ± 0.019 | **0.172 ± 0.106** |
 | **XGBoost** | 0.891 ± 0.041 | 0.782 ± 0.088 | 0.188 ± 0.027 | 0.185 ± 0.103 |
 
-- **Generalization gap:** All models drop ~10–11 ROC-AUC points from within-hospital Cleveland CV (`0.891–0.916`) to LOHO (`0.782–0.807`), with steepest drops on VA Long Beach (`0.670–0.734`) and Switzerland (`0.754–0.764`).
-- **Calibration:** Extreme prevalence shift (`36.1%` in Hungarian vs. `93.5%` in Switzerland) causes persistent miscalibration across sites (`ECE = 0.280–0.339` on Switzerland) that training-only Platt/isotonic calibration cannot resolve.
+- **Generalization gap:** All models drop ~10–11 ROC-AUC points from within-hospital Cleveland CV (`0.891–0.916`) to LOHO (`0.782–0.807`), with steepest drops on VA Long Beach (`0.670–0.734`) and Switzerland (`0.754–0.764`). On pooled LOHO (`N = 920`), Logistic Regression significantly outperforms XGBoost (`ΔROC-AUC = +0.021, p = 0.012`; `ΔBrier = -0.009, p = 0.020`).
+- **Calibration & Prevalence Shift:** Extreme prevalence shift (`36.1%` in Hungarian vs. `93.5%` in Switzerland) causes persistent miscalibration across sites (`ECE = 0.280–0.339` on Switzerland) that training-only Platt/isotonic calibration cannot resolve; Bayes prior-odds adjustment (oracle sensitivity bound) reduces Switzerland ECE to `0.013–0.028`.
 - **Explainability:** `cp`, `oldpeak`, `exang`, `thalach`, and `sex` are the top SHAP predictors across LOHO (`Spearman ρ = 0.65–0.88` across LOHO sites for LR), while within-hospital Cleveland rankings diverge (`ρ = 0.18` vs. `LOHO_cleveland`) due to `ca`/`thal` missingness in external hospitals.
+
+---
+
+## Key Visualizations
+
+![LOHO Performance Comparison](results/figures/fig06_loho_performance.png)
+![Cross-Hospital Variability vs Within-Hospital Benchmark](results/figures/fig14_hospital_variability.png)
+![Calibration Curves](results/figures/fig09_calibration_curves_loho.png)
 
 ---
 

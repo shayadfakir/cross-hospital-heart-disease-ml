@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from src.evaluation import compute_classification_metrics, compute_ece
+from src.calibration import prior_shift_recalibrate
+from src.evaluation import compute_classification_metrics, compute_ece, paired_bootstrap_diff
 
 
 def test_metrics_perfect_predictions() -> None:
@@ -34,3 +35,18 @@ def test_ece_bounds() -> None:
     y_prob = np.array([0.1, 0.9, 0.2, 0.8, 0.7, 0.3])
     ece = compute_ece(y_true, y_prob, n_bins=5)
     assert 0.0 <= ece <= 1.0
+
+
+def test_prior_shift_recalibrate_increases_probs_when_target_prevalence_higher() -> None:
+    p = np.array([0.2, 0.5, 0.8])
+    adj = prior_shift_recalibrate(p, pi_train=0.4, pi_target=0.9)
+    assert np.all(adj > p)
+    assert np.all((adj > 0.0) & (adj < 1.0))
+
+
+def test_paired_bootstrap_diff_identical_models_zero_diff() -> None:
+    rng = np.random.default_rng(42)
+    yt = rng.integers(0, 2, 60)
+    yp = rng.uniform(0.1, 0.9, 60)
+    res = paired_bootstrap_diff(yt, yp, yp, metric_name="roc_auc", n_boot=100, seed=42)
+    assert res["diff"] == 0.0

@@ -128,6 +128,12 @@ On Switzerland (`93.50%` positive), calibration intercepts reached `+2.54` to `+
 
 For Logistic Regression, LOHO ROC-AUC was `0.7971` (`none`), `0.7988` (`class_weight`), `0.8023` (`random_oversampling`), and `0.7855` (`smotenc`); `class_weight` and `random_oversampling` slightly raised balanced accuracy (`0.7298 → 0.7435` and `0.7409`) and F1 (`0.7855 → 0.7962` and `0.7951`). Across tree models, differences across all four strategies were small (`≤ 0.01` ROC-AUC), and `SMOTENC` offered no consistent external generalization benefit.
 
+### 11.5 Prevalence-Shift Calibration Sensitivity & Paired Statistical Tests
+
+To decompose external miscalibration into prevalence shift versus concept shift, we performed an oracle sensitivity analysis applying Bayes prior-odds adjustment (`logit(p_adj) = logit(p) + logit(π_target) - logit(π_train)`). Across all four LOHO hospitals, macro-average ECE dropped from `0.172–0.203` to `0.055–0.073`. On Switzerland (`π_target = 0.935`), Logistic Regression Brier Score dropped from `0.1965` to `0.0522` and ECE dropped from `0.3211` to `0.0282` (`cal_intercept: +2.691 → +0.493`), confirming that external miscalibration was predominantly driven by prevalence shift.
+
+Paired bootstrap comparisons (`1,000` resamples on pooled LOHO predictions, `N = 920`) showed that `LogisticRegression` significantly outperformed `XGBoost` on ROC-AUC (`Δ = +0.0205`, 95% CI `[0.0041, 0.0355]`, `p = 0.012`), PR-AUC (`Δ = +0.0393`, `p < 0.001`), and Brier Score (`Δ = -0.0089`, `p = 0.020`), and outperformed `RandomForest` on PR-AUC (`Δ = +0.0238`, `p = 0.016`) and Brier Score (`Δ = -0.0061`, `p = 0.028`).
+
 ---
 
 ## 12. Explainability Findings
