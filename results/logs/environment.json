@@ -1,0 +1,19 @@
+{
+  "python_version": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "imbalanced-learn": "0.14.2",
+    "pyyaml": "6.0.4",
+    "requests": "2.34.2",
+    "joblib": "1.6.0",
+    "pytest": "9.2.0"
+  }
+}

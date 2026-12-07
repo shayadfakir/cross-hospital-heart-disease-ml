@@ -1,0 +1,54 @@
+{
+  "dataset_metadata": {
+    "dataset_name": "UCI Heart Disease (ID 45)",
+    "dataset_page_url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+    "archive_url": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip",
+    "download_timestamp_utc": "2026-12-06T14:15:32.941217+00:00",
+    "archive_size_bytes": 128894,
+    "archive_sha256": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc",
+    "files": {
+      "processed.cleveland.data": {
+        "archive_member": "processed.cleveland.data",
+        "size_bytes": 18461,
+        "sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+        "line_count": 303
+      },
+      "processed.hungarian.data": {
+        "archive_member": "processed.hungarian.data",
+        "size_bytes": 10263,
+        "sha256": "d1ad108f785768cd3d7e82dc522e6f5a61eea93cccfb3a46ee8076f73fc3d796",
+        "line_count": 294
+      },
+      "processed.switzerland.data": {
+        "archive_member": "processed.switzerland.data",
+        "size_bytes": 4109,
+        "sha256": "834a405ccf5b66ab4056bb77794adc8df0b7125186454c0a1d002d33c6c3b314",
+        "line_count": 123
+      },
+      "processed.va.data": {
+        "archive_member": "processed.va.data",
+        "size_bytes": 6737,
+        "sha256": "e7c93d8d0d2acdadfa4c5e8de768e2191e7f618b952e29623f1f0d5949ff6b8f",
+        "line_count": 200
+      }
+    }
+  },
+  "n_rows": 920,
+  "figures_generated": [
+    "fig01_dataset_distribution_by_hospital",
+    "fig02_target_distribution_by_hospital",
+    "fig03_missing_value_heatmap",
+    "fig04_class_distribution",
+    "fig05_within_hospital_performance",
+    "fig06_loho_performance",
+    "fig07_roc_curves_loho",
+    "fig08_pr_curves_loho",
+    "fig09_calibration_curves_loho",
+    "fig10_confusion_matrices_loho",
+    "fig11_shap_summary",
+    "fig12_feature_importance_stability",
+    "fig12b_spearman_correlation_matrix",
+    "fig13_subgroup_performance",
+    "fig14_hospital_variability"
+  ]
+}

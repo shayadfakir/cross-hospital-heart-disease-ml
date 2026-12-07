@@ -1,0 +1,17 @@
+validation,held_out_hospital,imbalance_strategy,orig_pos,orig_neg,resampled_pos,resampled_neg
+loho,cleveland,none,370,247,370,247
+loho,cleveland,class_weight,370,247,370,247
+loho,cleveland,random_oversampling,370,247,370,370
+loho,cleveland,smotenc,370,247,370,370
+loho,hungarian,none,403,223,403,223
+loho,hungarian,class_weight,403,223,403,223
+loho,hungarian,random_oversampling,403,223,403,403
+loho,hungarian,smotenc,403,223,403,403
+loho,switzerland,none,394,403,394,403
+loho,switzerland,class_weight,394,403,394,403
+loho,switzerland,random_oversampling,394,403,403,403
+loho,switzerland,smotenc,394,403,403,403
+loho,va,none,360,360,360,360
+loho,va,class_weight,360,360,360,360
+loho,va,random_oversampling,360,360,360,360
+loho,va,smotenc,360,360,360,360

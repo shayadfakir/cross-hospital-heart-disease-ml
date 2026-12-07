@@ -1,0 +1,109 @@
+project:
+  name: cross-hospital-heart-disease-ml
+  title: "Investigating Cross-Hospital Generalization, Calibration, and Explainability of Machine Learning Models for Heart Disease Prediction"
+  subtitle: "A multi-site evaluation using the UCI Heart Disease dataset"
+  random_seed: 42
+
+data:
+  uci_zip_url: "https://archive.ics.uci.edu/static/public/45/heart+disease.zip"
+  dataset_page_url: "https://archive.ics.uci.edu/dataset/45/heart+disease"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  metadata_path: "data/raw/dataset_metadata.json"
+  hospital_files:
+    cleveland: "processed.cleveland.data"
+    hungarian: "processed.hungarian.data"
+    switzerland: "processed.switzerland.data"
+    va: "processed.va.data"
+  columns:
+    - age
+    - sex
+    - cp
+    - trestbps
+    - chol
+    - fbs
+    - restecg
+    - thalach
+    - exang
+    - oldpeak
+    - slope
+    - ca
+    - thal
+    - num
+  continuous_features:
+    - age
+    - trestbps
+    - chol
+    - thalach
+    - oldpeak
+  categorical_features:
+    - sex
+    - cp
+    - fbs
+    - restecg
+    - exang
+    - slope
+    - ca
+    - thal
+  target_col: "target"
+  original_target_col: "num"
+  site_col: "hospital"
+
+preprocessing:
+  # Only physiologically impossible zeros (e.g., serum cholesterol == 0 mg/dl,
+  # resting blood pressure == 0 mm Hg) are converted to NaN.
+  # Legitimate zeros (fbs=0, exang=0, ca=0, oldpeak=0) are preserved.
+  zero_to_nan_features:
+    - chol
+    - trestbps
+  numerical_imputation: "median"
+  categorical_imputation: "most_frequent"
+
+validation:
+  within_hospital_site: "cleveland"
+  n_splits: 5
+  n_repeats: 5
+  inner_cv_splits: 3
+  loho_sites:
+    - cleveland
+    - hungarian
+    - switzerland
+    - va
+
+imbalance:
+  strategies:
+    - none
+    - class_weight
+    - random_oversampling
+    - smotenc
+
+calibration:
+  methods:
+    - uncalibrated
+    - sigmoid
+    - isotonic
+  n_bins: 10
+  cv_folds: 5
+  min_samples_isotonic: 200
+
+evaluation:
+  default_threshold: 0.5
+  bootstrap_iterations: 1000
+  confidence_level: 0.95
+
+explainability:
+  max_background_samples: 100
+  top_k_features: 10
+
+subgroup:
+  age_bins: [0, 50, 60, 150]
+  age_labels: ["<50", "50-59", ">=60"]
+  min_subgroup_n: 20
+
+paths:
+  results_dir: "results"
+  tables_dir: "results/tables"
+  figures_dir: "results/figures"
+  predictions_dir: "results/predictions"
+  models_dir: "results/models"
+  logs_dir: "results/logs"

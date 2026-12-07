@@ -1,0 +1,6 @@
+hospital,n_observations,n_positive,n_negative,prevalence_pct
+cleveland,303,139,164,45.87
+hungarian,294,106,188,36.05
+switzerland,123,115,8,93.5
+va,200,149,51,74.5
+ALL,920,509,411,55.33

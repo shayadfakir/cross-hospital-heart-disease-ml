@@ -1,0 +1,57 @@
+2026-12-06 19:47:01,548 | INFO | cross_hospital_ml | Starting cross-hospital-heart-disease-ml pipeline (seed=42, force=False)
+2026-12-06 19:47:01,735 | INFO | cross_hospital_ml | Stage 1/9: Downloading / verifying official UCI Heart Disease dataset
+2026-12-06 19:47:01,763 | INFO | cross_hospital_ml | Stage 2/9: Validating schema, missingness, zeros, and duplicates
+2026-12-06 19:47:02,115 | INFO | cross_hospital_ml | Stage 3/9: Running Within-Hospital 5x5 Stratified CV (Cleveland)
+2026-12-06 19:47:02,118 | INFO | cross_hospital_ml | Within-hospital (cleveland) 5x5 CV: logistic_regression
+2026-12-06 19:47:13,749 | INFO | cross_hospital_ml | Within-hospital (cleveland) 5x5 CV: random_forest
+2026-12-06 19:50:31,819 | INFO | cross_hospital_ml | Starting cross-hospital-heart-disease-ml pipeline (seed=42, force=False)
+2026-12-06 19:50:31,946 | INFO | cross_hospital_ml | Stage 1/9: Downloading / verifying official UCI Heart Disease dataset
+2026-12-06 19:50:31,956 | INFO | cross_hospital_ml | Stage 2/9: Validating schema, missingness, zeros, and duplicates
+2026-12-06 19:50:32,183 | INFO | cross_hospital_ml | Stage 3/9: Running Within-Hospital 5x5 Stratified CV (Cleveland)
+2026-12-06 19:50:32,187 | INFO | cross_hospital_ml | Within-hospital (cleveland) 5x5 CV: logistic_regression
+2026-12-06 19:50:46,433 | INFO | cross_hospital_ml | Within-hospital (cleveland) 5x5 CV: random_forest
+2026-12-06 19:54:02,795 | INFO | cross_hospital_ml | Starting cross-hospital-heart-disease-ml pipeline (seed=42, force=False)
+2026-12-06 19:54:02,927 | INFO | cross_hospital_ml | Stage 1/9: Downloading / verifying official UCI Heart Disease dataset
+2026-12-06 19:54:02,941 | INFO | cross_hospital_ml | Stage 2/9: Validating schema, missingness, zeros, and duplicates
+2026-12-06 19:54:03,296 | INFO | cross_hospital_ml | Stage 3/9: Running Within-Hospital 5x5 Stratified CV (Cleveland)
+2026-12-06 19:54:03,300 | INFO | cross_hospital_ml | Within-hospital (cleveland) 5x5 CV: logistic_regression
+2026-12-06 19:54:23,446 | INFO | cross_hospital_ml | Within-hospital (cleveland) 5x5 CV: random_forest
+2026-12-06 19:57:05,330 | INFO | cross_hospital_ml | Within-hospital (cleveland) 5x5 CV: hist_gradient_boosting
+2026-12-06 19:58:44,644 | INFO | cross_hospital_ml | Within-hospital (cleveland) 5x5 CV: xgboost
+2026-12-06 19:59:21,072 | INFO | cross_hospital_ml | Stage 4/9: Running Leave-One-Hospital-Out (LOHO) experiments
+2026-12-06 19:59:21,077 | INFO | cross_hospital_ml | LOHO (held-out=cleveland): logistic_regression
+2026-12-07 13:17:32,064 | INFO | cross_hospital_ml | Starting cross-hospital-heart-disease-ml pipeline (seed=42, force=False)
+2026-12-07 13:17:32,467 | INFO | cross_hospital_ml | Stage 1/9: Downloading / verifying official UCI Heart Disease dataset
+2026-12-07 13:17:32,489 | INFO | cross_hospital_ml | Stage 2/9: Validating schema, missingness, zeros, and duplicates
+2026-12-07 13:17:32,856 | INFO | cross_hospital_ml | Stage 3/9: Loading cached Within-Hospital CV results
+2026-12-07 13:17:32,860 | INFO | cross_hospital_ml | Stage 4/9: Running Leave-One-Hospital-Out (LOHO) experiments
+2026-12-07 13:17:32,866 | INFO | cross_hospital_ml | LOHO (held-out=cleveland): logistic_regression
+2026-12-07 13:19:09,949 | INFO | cross_hospital_ml | LOHO (held-out=cleveland): random_forest
+2026-12-07 13:20:41,042 | INFO | cross_hospital_ml | LOHO (held-out=cleveland): hist_gradient_boosting
+2026-12-07 13:21:47,742 | INFO | cross_hospital_ml | Starting cross-hospital-heart-disease-ml pipeline (seed=42, force=False)
+2026-12-07 13:21:47,898 | INFO | cross_hospital_ml | Stage 1/9: Downloading / verifying official UCI Heart Disease dataset
+2026-12-07 13:21:47,921 | INFO | cross_hospital_ml | Stage 2/9: Validating schema, missingness, zeros, and duplicates
+2026-12-07 13:21:49,089 | INFO | cross_hospital_ml | Stage 3/9: Loading cached Within-Hospital CV results
+2026-12-07 13:21:49,095 | INFO | cross_hospital_ml | Stage 4/9: Running Leave-One-Hospital-Out (LOHO) experiments
+2026-12-07 13:21:49,101 | INFO | cross_hospital_ml | LOHO (held-out=cleveland): logistic_regression
+2026-12-07 13:22:24,811 | INFO | cross_hospital_ml | LOHO (held-out=cleveland): random_forest
+2026-12-07 13:23:09,204 | INFO | cross_hospital_ml | LOHO (held-out=cleveland): hist_gradient_boosting
+2026-12-07 13:23:19,629 | INFO | cross_hospital_ml | LOHO (held-out=cleveland): xgboost
+2026-12-07 13:23:30,832 | INFO | cross_hospital_ml | LOHO (held-out=hungarian): logistic_regression
+2026-12-07 13:23:40,651 | INFO | cross_hospital_ml | LOHO (held-out=hungarian): random_forest
+2026-12-07 13:24:06,324 | INFO | cross_hospital_ml | LOHO (held-out=hungarian): hist_gradient_boosting
+2026-12-07 13:24:29,486 | INFO | cross_hospital_ml | LOHO (held-out=hungarian): xgboost
+2026-12-07 13:24:50,477 | INFO | cross_hospital_ml | LOHO (held-out=switzerland): logistic_regression
+2026-12-07 13:25:10,026 | INFO | cross_hospital_ml | LOHO (held-out=switzerland): random_forest
+2026-12-07 13:25:40,678 | INFO | cross_hospital_ml | LOHO (held-out=switzerland): hist_gradient_boosting
+2026-12-07 13:26:12,998 | INFO | cross_hospital_ml | LOHO (held-out=switzerland): xgboost
+2026-12-07 13:26:33,686 | INFO | cross_hospital_ml | LOHO (held-out=va): logistic_regression
+2026-12-07 13:26:51,562 | INFO | cross_hospital_ml | LOHO (held-out=va): random_forest
+2026-12-07 13:27:19,044 | INFO | cross_hospital_ml | LOHO (held-out=va): hist_gradient_boosting
+2026-12-07 13:27:43,413 | INFO | cross_hospital_ml | LOHO (held-out=va): xgboost
+2026-12-07 13:28:02,020 | INFO | cross_hospital_ml | Stage 5/9: Running Class Imbalance experiments
+2026-12-07 13:31:54,611 | INFO | cross_hospital_ml | Stage 6/9: Running Calibration experiments (uncalibrated, sigmoid, isotonic)
+2026-12-07 13:33:16,331 | INFO | cross_hospital_ml | Stage 7/9: Running SHAP Explainability & Feature Stability analysis
+2026-12-07 13:33:37,912 | INFO | cross_hospital_ml | Stage 8/9: Running Exploratory Subgroup Analysis
+2026-12-07 13:33:42,050 | INFO | cross_hospital_ml | Stage 9/9: Generating publication-quality PNG & PDF figures
+2026-12-07 13:34:13,814 | INFO | cross_hospital_ml | Pipeline completed successfully. Generated 15 figure sets.

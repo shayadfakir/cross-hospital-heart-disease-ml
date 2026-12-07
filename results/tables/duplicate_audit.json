@@ -1,0 +1,10 @@
+{
+  "within_hospital_duplicate_rows": {
+    "cleveland": 0,
+    "hungarian": 2,
+    "switzerland": 0,
+    "va": 2
+  },
+  "cross_hospital_identical_feature_groups": 0,
+  "total_exact_feature_duplicates": 4
+}
