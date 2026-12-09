@@ -51,14 +51,14 @@ def build_estimator(
         )
     if model_name == "random_forest":
         return RandomForestClassifier(
-            n_estimators=200,
+            n_estimators=100,
             class_weight=cw,
             random_state=seed,
             n_jobs=1,
         )
     if model_name == "hist_gradient_boosting":
         return HistGradientBoostingClassifier(
-            max_iter=150,
+            max_iter=100,
             class_weight=cw,
             random_state=seed,
         )
@@ -67,7 +67,7 @@ def build_estimator(
             raise ImportError("xgboost is not installed.")
         spw = scale_pos_weight if class_weight_balanced else 1.0
         return XGBClassifier(
-            n_estimators=150,
+            n_estimators=100,
             max_depth=3,
             learning_rate=0.05,
             scale_pos_weight=spw,

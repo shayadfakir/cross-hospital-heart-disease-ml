@@ -55,3 +55,49 @@
 2026-12-07 13:33:37,912 | INFO | cross_hospital_ml | Stage 8/9: Running Exploratory Subgroup Analysis
 2026-12-07 13:33:42,050 | INFO | cross_hospital_ml | Stage 9/9: Generating publication-quality PNG & PDF figures
 2026-12-07 13:34:13,814 | INFO | cross_hospital_ml | Pipeline completed successfully. Generated 15 figure sets.
+2026-12-09 10:03:57,910 | INFO | cross_hospital_ml | Starting cross-hospital-heart-disease-ml pipeline (seed=42, force=False)
+2026-12-09 10:03:58,025 | INFO | cross_hospital_ml | Stage 1/9: Downloading / verifying official UCI Heart Disease dataset
+2026-12-09 10:03:58,043 | INFO | cross_hospital_ml | Stage 2/9: Validating schema, missingness, zeros, and duplicates
+2026-12-09 10:03:58,356 | INFO | cross_hospital_ml | Stage 3/9: Loading cached Within-Hospital CV results
+2026-12-09 10:03:58,451 | INFO | cross_hospital_ml | Stage 4/9: Loading cached LOHO results & models
+2026-12-09 10:03:59,346 | INFO | cross_hospital_ml | Stage 5/9: Loading cached Class Imbalance results
+2026-12-09 10:03:59,384 | INFO | cross_hospital_ml | Stage 6/9: Loading cached Calibration results
+2026-12-09 10:03:59,479 | INFO | cross_hospital_ml | Stage 7/9: Loading cached SHAP Explainability results
+2026-12-09 10:03:59,629 | INFO | cross_hospital_ml | Stage 8/9: Loading cached Subgroup results
+2026-12-09 10:03:59,641 | INFO | cross_hospital_ml | Stage 8b/9: Running Prevalence-Shift Sensitivity & Paired Bootstrap Tests
+2026-12-09 10:04:27,827 | INFO | cross_hospital_ml | Stage 8c/9: Running Multi-Dataset & Cross-Era Transfer Experiments
+2026-12-09 10:04:27,828 | INFO | cross_hospital_ml | Loading external datasets: UCI-412 Tehran, UCI-519 Heart Failure, ESL SAheart
+2026-12-09 10:04:28,461 | INFO | cross_hospital_ml | Experiment F1: Harmonized 5-Site LOHO & Cross-Era Transfer (N=1,223)
+2026-12-09 10:08:22,880 | INFO | cross_hospital_ml | Experiment F2: Z-Alizadeh Sani Native 55-Feature Benchmark (N=303)
+2026-12-09 10:14:16,631 | INFO | cross_hospital_ml | Starting cross-hospital-heart-disease-ml pipeline (seed=42, force=False)
+2026-12-09 10:14:16,792 | INFO | cross_hospital_ml | Stage 1/9: Downloading / verifying official UCI Heart Disease dataset
+2026-12-09 10:14:16,815 | INFO | cross_hospital_ml | Stage 2/9: Validating schema, missingness, zeros, and duplicates
+2026-12-09 10:14:17,759 | INFO | cross_hospital_ml | Stage 3/9: Loading cached Within-Hospital CV results
+2026-12-09 10:14:17,767 | INFO | cross_hospital_ml | Stage 4/9: Loading cached LOHO results & models
+2026-12-09 10:14:19,852 | INFO | cross_hospital_ml | Stage 5/9: Loading cached Class Imbalance results
+2026-12-09 10:14:19,858 | INFO | cross_hospital_ml | Stage 6/9: Loading cached Calibration results
+2026-12-09 10:14:19,874 | INFO | cross_hospital_ml | Stage 7/9: Loading cached SHAP Explainability results
+2026-12-09 10:14:19,906 | INFO | cross_hospital_ml | Stage 8/9: Loading cached Subgroup results
+2026-12-09 10:14:19,911 | INFO | cross_hospital_ml | Stage 8b/9: Running Prevalence-Shift Sensitivity & Paired Bootstrap Tests
+2026-12-09 10:15:42,734 | INFO | cross_hospital_ml | Stage 8c/9: Running Multi-Dataset & Cross-Era Transfer Experiments
+2026-12-09 10:15:42,734 | INFO | cross_hospital_ml | Loading external datasets: UCI-412 Tehran, UCI-519 Heart Failure, ESL SAheart
+2026-12-09 10:15:44,487 | INFO | cross_hospital_ml | Experiment F1: Harmonized 5-Site LOHO & Cross-Era Transfer (N=1,223)
+2026-12-09 10:19:55,766 | INFO | cross_hospital_ml | Experiment F2: Z-Alizadeh Sani Native 55-Feature Benchmark (N=303)
+2026-12-09 10:21:08,270 | INFO | cross_hospital_ml | Experiment G: Heart Failure Baseline (11 feat) vs Follow-Up Time Leakage Ablation (N=299)
+2026-12-09 10:21:48,451 | INFO | cross_hospital_ml | Experiment H: South African Heart Disease Benchmark (N=462)
+2026-12-09 10:22:14,910 | INFO | cross_hospital_ml | Running Minimal 2-Feature (Age + BP) Cross-Cohort Sensitivity (N=1,685)
+2026-12-09 10:22:16,794 | INFO | cross_hospital_ml | Stage 9/9: Generating publication-quality PNG & PDF figures
+2026-12-09 10:22:36,642 | INFO | cross_hospital_ml | Pipeline completed successfully. Generated 20 figure sets.
+2026-12-09 10:25:11,058 | INFO | cross_hospital_ml | Starting cross-hospital-heart-disease-ml pipeline (seed=42, force=False)
+2026-12-09 10:25:11,186 | INFO | cross_hospital_ml | Stage 1/9: Downloading / verifying official UCI Heart Disease dataset
+2026-12-09 10:25:11,197 | INFO | cross_hospital_ml | Stage 2/9: Validating schema, missingness, zeros, and duplicates
+2026-12-09 10:25:11,426 | INFO | cross_hospital_ml | Stage 3/9: Loading cached Within-Hospital CV results
+2026-12-09 10:25:11,429 | INFO | cross_hospital_ml | Stage 4/9: Loading cached LOHO results & models
+2026-12-09 10:25:12,140 | INFO | cross_hospital_ml | Stage 5/9: Loading cached Class Imbalance results
+2026-12-09 10:25:12,143 | INFO | cross_hospital_ml | Stage 6/9: Loading cached Calibration results
+2026-12-09 10:25:12,149 | INFO | cross_hospital_ml | Stage 7/9: Loading cached SHAP Explainability results
+2026-12-09 10:25:12,165 | INFO | cross_hospital_ml | Stage 8/9: Loading cached Subgroup results
+2026-12-09 10:25:12,168 | INFO | cross_hospital_ml | Stage 8b/9: Loading cached Prevalence-Shift Sensitivity & Paired Bootstrap results
+2026-12-09 10:25:12,169 | INFO | cross_hospital_ml | Stage 8c/9: Loading cached Multi-Dataset experiment results
+2026-12-09 10:25:12,190 | INFO | cross_hospital_ml | Stage 9/9: Generating publication-quality PNG & PDF figures
+2026-12-09 10:25:30,115 | INFO | cross_hospital_ml | Pipeline completed successfully. Generated 20 figure sets.

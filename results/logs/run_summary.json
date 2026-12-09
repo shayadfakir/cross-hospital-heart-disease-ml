@@ -1,9 +1,9 @@
 {
   "dataset_metadata": {
-    "dataset_name": "UCI Heart Disease (ID 45)",
+    "dataset_name": "Multi-Dataset Cardiovascular Evaluation (UCI 45 + UCI 412 + UCI 519 + ESL SAheart)",
     "dataset_page_url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
     "archive_url": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip",
-    "download_timestamp_utc": "2026-12-06T14:15:32.941217+00:00",
+    "download_timestamp_utc": "2026-12-09T04:32:05.529759+00:00",
     "archive_size_bytes": 128894,
     "archive_sha256": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc",
     "files": {
@@ -31,6 +31,32 @@
         "sha256": "e7c93d8d0d2acdadfa4c5e8de768e2191e7f618b952e29623f1f0d5949ff6b8f",
         "line_count": 200
       }
+    },
+    "external_datasets": {
+      "z_alizadeh_sani": {
+        "source_url": "https://archive.ics.uci.edu/static/public/412/z+alizadeh+sani.zip",
+        "page_url": "https://archive.ics.uci.edu/dataset/412/z+alizadeh+sani",
+        "filename": "Z-Alizadeh sani dataset.xlsx",
+        "archive_sha256": "48210a6623fa6112423d9bc357f72fe3fca12ae77866e63e08632e15d95b724e",
+        "file_size_bytes": 123618,
+        "file_sha256": "90fefd4ecdb6263b3f2a260bb2b5d3b9fa92ba35d626dd56ad8c6db5fbbad163"
+      },
+      "heart_failure": {
+        "source_url": "https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip",
+        "page_url": "https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records",
+        "filename": "heart_failure_clinical_records_dataset.csv",
+        "archive_sha256": "f0739603e2f9573ffc7d509573cbf9bcb4cc889e4eea0f35a75bec68fc9163d7",
+        "file_size_bytes": 12239,
+        "file_sha256": "9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912"
+      },
+      "sa_heart": {
+        "source_url": "https://hastie.su.domains/ElemStatLearn/datasets/SAheart.data",
+        "page_url": "https://hastie.su.domains/ElemStatLearn/",
+        "filename": "SAheart.data",
+        "archive_sha256": "db9e74c07edd4adc8b49b7bea400d8cd6865e7e2f394926fa51e49d47976a135",
+        "file_size_bytes": 25106,
+        "file_sha256": "db9e74c07edd4adc8b49b7bea400d8cd6865e7e2f394926fa51e49d47976a135"
+      }
     }
   },
   "n_rows": 920,
@@ -49,6 +75,11 @@
     "fig12_feature_importance_stability",
     "fig12b_spearman_correlation_matrix",
     "fig13_subgroup_performance",
-    "fig14_hospital_variability"
+    "fig14_hospital_variability",
+    "fig15_multi_dataset_overview",
+    "fig16_cross_era_tehran_transfer",
+    "fig17_heart_failure_leakage_ablation",
+    "fig18_multi_dataset_benchmark_comparison",
+    "fig19_multi_dataset_shap_top_features"
   ]
 }

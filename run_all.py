@@ -18,6 +18,8 @@ from scripts.run_advanced_analysis import run_advanced_analyses
 from scripts.validate_data import validate_and_export
 from src.data_loader import load_all_hospitals
 from src.explainability import run_explainability_analysis
+from src.multi_dataset_experiments import run_all_multi_dataset_experiments
+from src.multi_dataset_visualization import generate_multi_dataset_figures
 from src.subgroup_analysis import run_subgroup_analysis
 from src.training import (
     run_calibration_experiments,
@@ -162,8 +164,37 @@ def main(force: bool = False) -> None:
         subgroup_df.to_csv(subgroup_path, index=False)
 
     # Stage 8b: Prevalence-Shift Recalibration Sensitivity & Paired Bootstrap Tests
-    logger.info("Stage 8b/9: Running Prevalence-Shift Sensitivity & Paired Bootstrap Tests")
-    run_advanced_analyses()
+    if (
+        not force
+        and (tables_dir / "prevalence_shift_calibration_analysis.csv").exists()
+        and (tables_dir / "model_paired_comparisons.csv").exists()
+    ):
+        logger.info("Stage 8b/9: Loading cached Prevalence-Shift Sensitivity & Paired Bootstrap results")
+    else:
+        logger.info("Stage 8b/9: Running Prevalence-Shift Sensitivity & Paired Bootstrap Tests")
+        run_advanced_analyses()
+
+    # Stage 8c: Multi-Dataset Benchmark & Cross-Era Experiments
+    multi_bench_path = tables_dir / "multi_dataset_benchmark.csv"
+    multi_keys = [
+        "multi_cohort_summary",
+        "harmonized_5site_loho",
+        "cross_era_tehran_calibration",
+        "cross_era_reverse_tehran_to_uci45",
+        "heart_failure_time_leakage_ablation",
+        "multi_dataset_benchmark",
+        "multi_dataset_imbalance",
+        "multi_dataset_shap",
+        "minimal_age_bp_transfer",
+    ]
+    if not force and all((tables_dir / f"{k}.csv").exists() for k in multi_keys):
+        logger.info("Stage 8c/9: Loading cached Multi-Dataset experiment results")
+        multi_results = {k: pd.read_csv(tables_dir / f"{k}.csv") for k in multi_keys}
+    else:
+        logger.info("Stage 8c/9: Running Multi-Dataset & Cross-Era Transfer Experiments")
+        multi_results = run_all_multi_dataset_experiments(df, cfg)
+        for k, mdf in multi_results.items():
+            mdf.to_csv(tables_dir / f"{k}.csv", index=False)
 
     # Stage 9: Publication-quality Figures
     logger.info("Stage 9/9: Generating publication-quality PNG & PDF figures")
@@ -184,6 +215,18 @@ def main(force: bool = False) -> None:
         shap_artifacts=shap_artifacts,
         figures_dir=figures_dir,
     )
+    created_multi_figs = generate_multi_dataset_figures(
+        cohort_summary=multi_results["multi_cohort_summary"],
+        loho_13feat=loho_df,
+        loho5_6feat=multi_results["harmonized_5site_loho"],
+        tehran_cal=multi_results["cross_era_tehran_calibration"],
+        hf_ablation=multi_results["heart_failure_time_leakage_ablation"],
+        multi_bench=multi_results["multi_dataset_benchmark"],
+        within_cleveland=within_summary,
+        multi_shap=multi_results["multi_dataset_shap"],
+        figures_dir=figures_dir,
+    )
+    created_figs.extend(created_multi_figs)
 
     save_json(
         {

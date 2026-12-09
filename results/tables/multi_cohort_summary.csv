@@ -1,0 +1,8 @@
+dataset,cohort,context,endpoint,n_features,n_observations,n_positive,n_negative,prevalence_pct
+UCI_45_HeartDisease,cleveland,1988 (USA),Angiographic CAD (num>0),13,303,139,164,45.87
+UCI_45_HeartDisease,hungarian,1988 (Hungary),Angiographic CAD (num>0),13,294,106,188,36.05
+UCI_45_HeartDisease,switzerland,1988 (Switzerland),Angiographic CAD (num>0),13,123,115,8,93.5
+UCI_45_HeartDisease,va,1988 (USA VA),Angiographic CAD (num>0),13,200,149,51,74.5
+UCI_412_ZAlizadehSani,tehran_2013,2013 (Iran),Angiographic CAD (Cath=Cad),55,303,216,87,71.29
+UCI_519_HeartFailure,faisalabad_2020,2020 (Pakistan),Mortality (DEATH_EVENT),11,299,96,203,32.11
+ESL_SAHeart,western_cape_sa,1983 (South Africa),Coronary Heart Disease (chd),9,462,160,302,34.63

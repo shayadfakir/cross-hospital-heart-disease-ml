@@ -10,6 +10,19 @@ data:
   raw_dir: "data/raw"
   processed_dir: "data/processed"
   metadata_path: "data/raw/dataset_metadata.json"
+  external_datasets:
+    z_alizadeh_sani:
+      url: "https://archive.ics.uci.edu/static/public/412/z+alizadeh+sani.zip"
+      page_url: "https://archive.ics.uci.edu/dataset/412/z+alizadeh+sani"
+      filename: "Z-Alizadeh sani dataset.xlsx"
+    heart_failure:
+      url: "https://archive.ics.uci.edu/static/public/519/heart+failure+clinical+records.zip"
+      page_url: "https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records"
+      filename: "heart_failure_clinical_records_dataset.csv"
+    sa_heart:
+      url: "https://hastie.su.domains/ElemStatLearn/datasets/SAheart.data"
+      page_url: "https://hastie.su.domains/ElemStatLearn/"
+      filename: "SAheart.data"
   hospital_files:
     cleveland: "processed.cleveland.data"
     hungarian: "processed.hungarian.data"

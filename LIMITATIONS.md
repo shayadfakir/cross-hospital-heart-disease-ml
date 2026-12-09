@@ -4,43 +4,37 @@ This document details the methodological, data, and clinical limitations of `cro
 
 ---
 
-## 1. Historical Nature of the Dataset
-The UCI Heart Disease dataset (ID 45) was collected in the late 1980s across four institutions (Cleveland Clinic Foundation, Hungarian Institute of Cardiology, University Hospital Zurich/Basel, and V.A. Medical Center Long Beach). Diagnostic criteria, electrocardiographic equipment, laboratory assays, and patient demographics have changed substantially since then. Models trained on this historical cohort cannot be assumed to generalize to contemporary clinical populations.
+## 1. Historical & Heterogeneous Nature of the Cohorts
+The four primary cardiovascular datasets span nearly four decades and four geographic regions:
+- **UCI Heart Disease (ID 45, `N=920`, 1988):** Collected at four US/European referral hospitals (Cleveland, Hungarian, Switzerland, VA Long Beach).
+- **ESL South African Heart Disease (`N=462`, 1983):** Epidemiological cohort from Western Cape, South Africa (retrospective case-control study of men).
+- **UCI Z-Alizadeh Sani (`N=303`, 2013):** Contemporary Iranian hospital angiography cohort (Tehran).
+- **UCI Heart Failure Clinical Records (`N=299`, 2020):** Pakistani heart failure cohort (Faisalabad) predicting **all-cause/cardiovascular mortality (`DEATH_EVENT`)** rather than angiographic CAD diagnosis.
 
-## 2. Small Sample Size
-The combined dataset contains only **920** records (`303` Cleveland, `294` Hungarian, `123` Switzerland, `200` VA Long Beach). In Leave-One-Hospital-Out (LOHO) validation, training sets range from `617` to `797` patients, and held-out test sets are small—especially Switzerland (`n = 123`, with only `8` negative cases). Small sample sizes increase variance in performance estimates, widen bootstrap confidence intervals (e.g., Switzerland Logistic Regression ROC-AUC 95% CI: `0.552–0.949`), and limit the complexity of models that can be trained reliably.
+Diagnostic standards, imaging sensitivity, biomarkers, and medication regimens differ markedly across eras and health systems.
 
-## 3. Hospital-Level Distribution & Prevalence Shift
-Target prevalence varies dramatically across sites:
-- Hungarian: `36.05%` (`106/294`)
-- Cleveland: `45.87%` (`139/303`)
-- VA Long Beach: `74.50%` (`149/200`)
-- Switzerland: `93.50%` (`115/123`)
+## 2. Small Per-Cohort Sample Sizes
+Individual cohorts contain between `123` (Switzerland) and `462` (SAHeart) patients (`1,984` total across all 7 cohorts). Small test sets widen confidence intervals (e.g., Switzerland harmonized LOHO Logistic Regression 95% CI: `0.532–0.942`) and constrain the capacity of nonlinear tree ensembles.
 
-This extreme prevalence shift directly degrades probability calibration (positive calibration intercepts up to `+2.69` on Switzerland and negative intercepts down to `-1.64` on Hungarian) and alters precision/recall trade-offs at a fixed `0.5` decision threshold.
+## 3. Hospital-Level Distribution, Endpoint & Prevalence Shift
+Target prevalence varies from `32.11%` (Faisalabad Heart Failure) and `34.63%` (SAHeart) to `71.29%` (Tehran CAD), `74.50%` (VA Long Beach), and `93.50%` (Switzerland). Furthermore, **UCI-45 and UCI-412 share an angiographic CAD diagnosis endpoint**, whereas **UCI-519 (`DEATH_EVENT`) measures prognosis/mortality** and **SAHeart (`chd`) measures epidemiological coronary heart disease incidence**. Cross-dataset transfer was therefore restricted strictly to compatible diagnostic CAD cohorts (UCI-45 ↔ UCI-412, plus the exploratory `age + SBP` sensitivity check across CAD/CHD cohorts) and never pooled blindly across incompatible endpoints.
 
 ## 4. Severe Cross-Hospital Missingness & Zero-Encoding Artifacts
-Missingness is strongly site-dependent rather than Missing Completely at Random (MCAR):
-- `ca` (major vessels colored by fluoroscopy) is missing in `1.32%` of Cleveland records vs. `98.98%` (Hungarian), `95.93%` (Switzerland), and `99.00%` (VA).
-- `thal` is missing in `0.66%` of Cleveland vs. `90.48%` (Hungarian), `42.28%` (Switzerland), and `83.00%` (VA).
-- `chol = 0` appears in `100.0%` (`123/123`) of Switzerland and `24.5%` (`49/200`) of VA records, representing unrecorded cholesterol rather than true zero serum cholesterol.
+In UCI-45, missingness is strongly site-dependent (`ca` missing in `1.32%` of Cleveland vs. `98.98%` of Hungarian and `99.00%` of VA; `chol=0` in `100%` of Switzerland and `24.5%` of VA). By contrast, Z-Alizadeh Sani (`N=303`), Heart Failure (`N=299`), and SAHeart (`N=462`) contain `0` missing values, though Z-Alizadeh Sani contains minor raw quirks (`Sex='Fmale'`, constant `Exertional CP='N'`).
 
-Simple median/most-frequent imputation inside the pipeline cannot recover site-wide missing diagnostic modalities (`ca`, `thal`) and may attenuate or distort learned feature weights when transferring across sites.
+## 5. Harmonization Information Loss
+Cross-era transfer between UCI-45 (1988) and Z-Alizadeh Sani (2013) is constrained to **6 shared clinical variables** (`age`, `sex`, `trestbps`, `fbs`, `cp`, `restecg`). Dropping 7 UCI-45 variables (`ca`, `thal`, `slope`, `oldpeak`, `thalach`, `exang`, `chol`) reduces LOHO ROC-AUC by `~4–6` points relative to the 13-feature schema, while omitting Z-Alizadeh Sani's 49 additional laboratory/echocardiographic variables (`EF-TTE`, `Region RWMA`, `TG`, etc.) lowers Tehran ROC-AUC from `0.920` (55-feature native CV) to `0.764` (6-feature external transfer).
 
-## 5. Potential Selection Bias
-Patients in the UCI cohorts were referred for coronary angiography—an invasive procedure typically reserved for symptomatic or high-suspicion patients. The dataset therefore reflects a selected referral population rather than a general primary-care or screening population. Notably, VA Long Beach is `97.0%` male (`6` female records), and Switzerland is `91.9%` male (`10` female records).
+## 6. Selection & Demographic Bias
+Angiography cohorts (UCI-45, UCI-412) reflect symptomatic referral populations rather than general screening populations. VA Long Beach is `97.0%` male, Switzerland is `91.9%` male, and SAHeart is a male-only epidemiological cohort.
 
-## 6. Limited External Validity
-Even though LOHO validation tests out-of-site generalization across four historical cohorts, all four datasets share the same 13-feature retrospective schema and 1980s clinical context. Performance on modern electronic health record (EHR) data, contemporary imaging/biomarkers, or non-angiographic endpoints is unknown.
+## 7. Follow-Up Time Leakage in Prognostic Datasets
+In UCI-519 Heart Failure, the `time` feature records follow-up duration until death or censoring. Including `time` artificially inflates 5×5 CV ROC-AUC from `0.731–0.785` to `0.872–0.906` (`+0.12` to `+0.16` AUC). Baseline prognostic deployment must exclude `time`.
 
-## 7. Lack of Contemporary Clinical Validation
-No prospective evaluation, clinical workflow integration, decision-curve net-benefit analysis against modern clinical risk scores (e.g., ASCVD, SCORE2), or regulatory review was performed.
+## 8. Limitations of Calibration, Subgroups & Explanations
+- Oracle Bayes prior-odds adjustment demonstrates the upper-bound effect of knowing target prevalence (`π_target`), which is unavailable prior to local site deployment without a calibration sample.
+- Site-stratified subgroup analyses (e.g., VA females `n=6`, Switzerland negatives `n=8`) are statistically unstable and strictly exploratory.
+- SHAP feature attributions quantify predictive importance under the model's imputation and harmonization assumptions—not causal physiological effects.
 
-## 8. Limitations of Subgroup Analysis
-Subgroup analyses by age (`<50`, `50–59`, `>=60`), sex, and hospital site are strictly **exploratory**. Several site-stratified subgroups have very small sample sizes or fewer than 5 positive/negative events (e.g., females in VA Long Beach: `n = 6`; negative cases in Switzerland: `n = 8`), making subgroup ROC-AUC, calibration, and F1 estimates statistically unstable. No strong fairness or equity claims can be made from these sample sizes.
-
-## 9. Limitations of Calibration Estimates
-Expected Calibration Error (ECE) with 10 uniform bins and logistic calibration intercept/slope estimates are noisy on small test sets (`n = 123–303`). Furthermore, Platt scaling (`sigmoid`) and `isotonic` calibration fitted on 3 training hospitals cannot correct for an unknown target-hospital prevalence shift without local recalibration data from the target site.
-
-## 10. Explainability Is Not Causality
-SHAP values measure each feature's predictive contribution to a specific model's output given the training distribution and imputation scheme. They do **not** establish causal biological relationships, and ranking differences between within-hospital Cleveland and LOHO models partly reflect cross-site missingness (`ca`, `thal`) rather than physiological differences.
+## 9. Lack of Contemporary Clinical Validation
+No prospective evaluation, decision-curve clinical utility assessment, or regulatory testing has been performed. This work is strictly methodological and educational.
