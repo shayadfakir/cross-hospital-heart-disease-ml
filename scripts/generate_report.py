@@ -41,6 +41,10 @@ def verify_outputs() -> dict:
         "multi_dataset_imbalance.csv",
         "multi_dataset_shap.csv",
         "minimal_age_bp_transfer.csv",
+        "baseline_comparisons.csv",
+        "harmonized_restecg_sensitivity.csv",
+        "loho_threshold_sensitivity.csv",
+        "calibration_loho_with_cis.csv",
     ]
     missing = [t for t in required_tables if not (TABLES / t).exists()]
     if missing:

@@ -76,3 +76,11 @@ def test_external_datasets_and_harmonization_when_present() -> None:
 
     df_min = build_minimal_age_bp_cohort(df45, df_teh, df_sa)
     assert len(df_min) == 1685
+
+
+def test_5feat_without_restecg_schema_valid() -> None:
+    from src.multi_dataset_loader import HARMONIZED_CAD_CAT, HARMONIZED_CAD_CONT
+
+    cats_no_ecg = [c for c in HARMONIZED_CAD_CAT if c != "restecg"]
+    assert HARMONIZED_CAD_CONT == ["age", "trestbps"]
+    assert cats_no_ecg == ["sex", "cp", "fbs"]

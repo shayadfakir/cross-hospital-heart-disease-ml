@@ -9,7 +9,7 @@ The four primary cardiovascular datasets span nearly four decades and four geogr
 - **UCI Heart Disease (ID 45, `N=920`, 1988):** Collected at four US/European referral hospitals (Cleveland, Hungarian, Switzerland, VA Long Beach).
 - **ESL South African Heart Disease (`N=462`, 1983):** Epidemiological cohort from Western Cape, South Africa (retrospective case-control study of men).
 - **UCI Z-Alizadeh Sani (`N=303`, 2013):** Contemporary Iranian hospital angiography cohort (Tehran).
-- **UCI Heart Failure Clinical Records (`N=299`, 2020):** Pakistani heart failure cohort (Faisalabad) predicting **all-cause/cardiovascular mortality (`DEATH_EVENT`)** rather than angiographic CAD diagnosis.
+- **UCI Heart Failure Clinical Records (`N=299`, 2020):** Pakistani heart failure cohort (Faisalabad) predicting **all-cause mortality (`DEATH_EVENT`)** rather than angiographic CAD diagnosis. The dataset does not distinguish cardiovascular from non-cardiovascular causes of death.
 
 Diagnostic standards, imaging sensitivity, biomarkers, and medication regimens differ markedly across eras and health systems.
 

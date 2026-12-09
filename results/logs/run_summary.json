@@ -59,7 +59,8 @@
       }
     }
   },
-  "n_rows": 920,
+  "uci45_rows": 920,
+  "total_patients_all_cohorts": 1984,
   "figures_generated": [
     "fig01_dataset_distribution_by_hospital",
     "fig02_target_distribution_by_hospital",

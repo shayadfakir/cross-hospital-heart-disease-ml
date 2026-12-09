@@ -8,6 +8,7 @@ import numpy as np
 from imblearn.over_sampling import RandomOverSampler, SMOTENC
 from imblearn.pipeline import Pipeline as ImbPipeline
 from sklearn.compose import ColumnTransformer
+from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
@@ -26,11 +27,16 @@ except ImportError:
 
 
 def get_available_models() -> list[str]:
-    """Return list of supported model keys."""
+    """Return list of supported ML model keys."""
     models = ["logistic_regression", "random_forest", "hist_gradient_boosting"]
     if XGBOOST_AVAILABLE:
         models.append("xgboost")
     return models
+
+
+def get_dummy_baseline_models() -> list[str]:
+    """Return list of trivial baseline keys (majority class and prior probability)."""
+    return ["dummy_most_frequent", "dummy_prior"]
 
 
 def build_estimator(
@@ -39,8 +45,13 @@ def build_estimator(
     class_weight_balanced: bool = False,
     scale_pos_weight: float = 1.0,
 ) -> Any:
-    """Instantiate a scikit-learn or XGBoost classifier."""
+    """Instantiate a scikit-learn, dummy baseline, or XGBoost classifier."""
     cw = "balanced" if class_weight_balanced else None
+
+    if model_name == "dummy_most_frequent":
+        return DummyClassifier(strategy="most_frequent", random_state=seed)
+    if model_name == "dummy_prior":
+        return DummyClassifier(strategy="prior", random_state=seed)
 
     if model_name == "logistic_regression":
         return LogisticRegression(

@@ -10,6 +10,6 @@
 - [x] Phase 2: Exploratory data analysis, missingness & zero-value audit
 - [x] Phase 3: UCI-45 within-hospital CV, 4-site LOHO, imbalance (`SMOTENC`), calibration & Bayes prior-shift sensitivity
 - [x] Phase 4: Cross-era harmonized 5-site LOHO (`N=1,223`), Z-Alizadeh Sani 55-feat benchmark, Heart Failure `time`-leakage ablation & SAHeart benchmark
-- [x] Phase 5: Automated tests & leakage audit (`20/20` tests passing)
-- [x] Phase 6: Publication-quality figures (`20` PNG+PDF sets), `28` result tables, `5` executed notebooks, `REPORT.md`, `LIMITATIONS.md`, `README.md`
-- [x] Phase 7: End-to-end verification, GitHub Actions CI, and GitHub push
+- [x] Phase 5: Automated tests & leakage audit (`22/22` tests passing)
+- [x] Phase 6: Publication-quality figures (`20` PNG+PDF sets), `32` result tables, `5` executed notebooks, `REPORT.md`, `LIMITATIONS.md`, `README.md`, `FINAL_RESEARCH_AUDIT.md`
+- [x] Phase 7: End-to-end verification, post-audit remediation, GitHub Actions CI, and GitHub push

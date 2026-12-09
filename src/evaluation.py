@@ -22,22 +22,18 @@ def compute_ece(y_true: np.ndarray, y_prob: np.ndarray, n_bins: int = 10) -> flo
     """Compute Expected Calibration Error (ECE) using uniform probability bins."""
     y_true = np.asarray(y_true, dtype=float)
     y_prob = np.asarray(y_prob, dtype=float)
-    bins = np.linspace(0.0, 1.0, n_bins + 1)
-    ece = 0.0
     n = len(y_true)
     if n == 0:
         return float("nan")
 
-    for i in range(n_bins):
-        lo, hi = bins[i], bins[i + 1]
-        if i == n_bins - 1:
-            mask = (y_prob >= lo) & (y_prob <= hi)
-        else:
-            mask = (y_prob >= lo) & (y_prob < hi)
-        if np.any(mask):
-            bin_acc = float(np.mean(y_true[mask]))
-            bin_conf = float(np.mean(y_prob[mask]))
-            ece += (np.sum(mask) / n) * abs(bin_acc - bin_conf)
+    # Match uniform [lo, hi) bins with [lo, hi] for the final bin
+    bin_idx = np.floor(np.clip(y_prob, 0.0, 1.0) * n_bins).astype(int)
+    bin_idx = np.clip(bin_idx, 0, n_bins - 1)
+    counts = np.bincount(bin_idx, minlength=n_bins)
+    sum_true = np.bincount(bin_idx, weights=y_true, minlength=n_bins)
+    sum_prob = np.bincount(bin_idx, weights=y_prob, minlength=n_bins)
+    nonzero = counts > 0
+    ece = np.sum(np.abs(sum_true[nonzero] - sum_prob[nonzero])) / n
     return float(ece)
 
 
@@ -180,7 +176,9 @@ def bootstrap_multi_metric_ci(
             elif m == "pr_auc":
                 vals[m].append(float(average_precision_score(yt, yp)))
             elif m == "brier_score":
-                vals[m].append(float(brier_score_loss(yt, yp)))
+                vals[m].append(float(np.mean((yp - yt) ** 2)))
+            elif m == "ece":
+                vals[m].append(compute_ece(yt, yp, n_bins=10))
             elif m == "accuracy":
                 vals[m].append(float(accuracy_score(yt, ypred)))
             elif m == "f1":

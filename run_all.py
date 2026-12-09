@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.download_data import download_uci_heart_disease
 from scripts.run_advanced_analysis import run_advanced_analyses
+from scripts.run_audit_extensions import run_all_audit_extensions
 from scripts.validate_data import validate_and_export
 from src.data_loader import load_all_hospitals
 from src.explainability import run_explainability_analysis
@@ -175,7 +176,6 @@ def main(force: bool = False) -> None:
         run_advanced_analyses()
 
     # Stage 8c: Multi-Dataset Benchmark & Cross-Era Experiments
-    multi_bench_path = tables_dir / "multi_dataset_benchmark.csv"
     multi_keys = [
         "multi_cohort_summary",
         "harmonized_5site_loho",
@@ -195,6 +195,19 @@ def main(force: bool = False) -> None:
         multi_results = run_all_multi_dataset_experiments(df, cfg)
         for k, mdf in multi_results.items():
             mdf.to_csv(tables_dir / f"{k}.csv", index=False)
+
+    # Stage 8d: Audit Extensions (Dummy baselines, restecg ablation, threshold sensitivity, calibration CIs)
+    audit_keys = [
+        "baseline_comparisons",
+        "harmonized_restecg_sensitivity",
+        "loho_threshold_sensitivity",
+        "calibration_loho_with_cis",
+    ]
+    if not force and all((tables_dir / f"{k}.csv").exists() for k in audit_keys):
+        logger.info("Stage 8d/9: Loading cached Audit Extension results")
+    else:
+        logger.info("Stage 8d/9: Running Audit Extensions (Baselines, restecg ablation, thresholds, calibration CIs)")
+        run_all_audit_extensions()
 
     # Stage 9: Publication-quality Figures
     logger.info("Stage 9/9: Generating publication-quality PNG & PDF figures")
@@ -231,7 +244,8 @@ def main(force: bool = False) -> None:
     save_json(
         {
             "dataset_metadata": download_meta,
-            "n_rows": int(len(df)),
+            "uci45_rows": int(len(df)),
+            "total_patients_all_cohorts": int(multi_results["multi_cohort_summary"]["n_observations"].sum()),
             "figures_generated": created_figs,
         },
         logs_dir / "run_summary.json",

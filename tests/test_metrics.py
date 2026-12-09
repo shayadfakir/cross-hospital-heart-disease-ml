@@ -50,3 +50,17 @@ def test_paired_bootstrap_diff_identical_models_zero_diff() -> None:
     yp = rng.uniform(0.1, 0.9, 60)
     res = paired_bootstrap_diff(yt, yp, yp, metric_name="roc_auc", n_boot=100, seed=42)
     assert res["diff"] == 0.0
+
+
+def test_dummy_baseline_pipelines_fit_and_predict() -> None:
+    import pandas as pd
+    from src.models import build_model_pipeline, get_dummy_baseline_models
+
+    df = pd.DataFrame({"age": [40.0, 50.0, 60.0, 70.0], "sex": [0.0, 1.0, 1.0, 0.0]})
+    y = np.array([0, 1, 1, 1])
+    for dname in get_dummy_baseline_models():
+        pipe = build_model_pipeline(dname, ["age"], ["sex"], [], "none", seed=42)
+        pipe.fit(df, y)
+        probs = pipe.predict_proba(df)[:, 1]
+        assert probs.shape == (4,)
+        assert np.all((probs >= 0.0) & (probs <= 1.0))

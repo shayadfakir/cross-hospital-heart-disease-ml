@@ -1,7 +1,7 @@
 project:
   name: cross-hospital-heart-disease-ml
   title: "Investigating Cross-Hospital Generalization, Calibration, and Explainability of Machine Learning Models for Heart Disease Prediction"
-  subtitle: "A multi-site evaluation using the UCI Heart Disease dataset"
+  subtitle: "A multi-site, multi-dataset evaluation across seven cardiovascular cohorts"
   random_seed: 42
 
 data:

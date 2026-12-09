@@ -30,7 +30,7 @@ All datasets are downloaded automatically from official repositories with SHA-25
 |---|---|---|---|---:|---:|---:|
 | **UCI Heart Disease (ID 45)** | Cleveland, Hungarian, Switzerland, VA | USA / Europe (1988) | Angiographic CAD (`num > 0`) | 13 | 920 | 55.33% |
 | **UCI Z-Alizadeh Sani (ID 412)** | Shaheed Rajaei Hospital, Tehran | Iran (2013) | Angiographic CAD (`Cath=Cad`) | 55 | 303 | 71.29% |
-| **UCI Heart Failure (ID 519)** | Faisalabad Inst. of Cardiology | Pakistan (2020) | Mortality (`DEATH_EVENT`) | 11 (+`time` audit) | 299 | 32.11% |
+| **UCI Heart Failure (ID 519)** | Faisalabad Inst. of Cardiology | Pakistan (2020) | All-cause mortality (`DEATH_EVENT`) | 11 (+`time` audit) | 299 | 32.11% |
 | **Stanford ESL SAHeart** | Western Cape Cohort | South Africa (1983) | CHD (`chd`) | 9 | 462 | 34.63% |
 | **Total** | **7 Cohorts** | **4 Continents** | **3 CV Outcomes** | — | **1,984** | — |
 
@@ -50,22 +50,24 @@ flowchart LR
 
 ## Key Empirical Findings
 
-### 1. Within-Hospital vs. Cross-Hospital & Cross-Era Generalization
-- **UCI-45 Within-Hospital (Cleveland 5×5 CV) vs. 4-Site LOHO:** ROC-AUC drops from `0.916 ± 0.033` (within Cleveland) to `0.807 ± 0.075` macro-average LOHO for Logistic Regression (`0.803` RF, `0.794` HGB, `0.782` XGBoost). On pooled LOHO (`N = 920`), Logistic Regression significantly outperforms XGBoost (`ΔROC-AUC = +0.021, p = 0.012`; `ΔBrier = -0.009, p = 0.020`).
-- **1988 US/EU → 2013 Tehran Cross-Era Transfer (`N = 1,223`, 6 harmonized features):** Training on 1980s US/European cohorts transfers to 2013 Tehran with `ROC-AUC = 0.764` (95% CI `0.695–0.831`) and `PR-AUC = 0.837` (LR), whereas single-hospital reverse transfer (`Tehran → UCI-45`) achieves lower performance (`0.591–0.725`), highlighting the value of multi-site training diversity.
+### 1. Primary Study: Cross-Hospital Generalization (`UCI-45`, `N = 920`)
+- **Within-Hospital vs. 4-Site LOHO:** ROC-AUC drops from `0.916 ± 0.033` (within Cleveland 5×5 CV) to `0.807 ± 0.075` macro-average LOHO for Logistic Regression (`0.803` RF, `0.794` HGB, `0.782` XGBoost), vs. `0.500` for `DummyClassifier` baselines. In exploratory patient-level paired bootstrap comparisons (`N = 920` across `K = 4` hospitals, unadjusted for clustering), LR achieved higher ROC-AUC than XGBoost (`Δ = +0.021`), though `K = 4` hospitals cannot establish universal model superiority.
+- **Calibration & Threshold Sensitivity:** Extreme prevalence shifts (`36.1%` Hungarian → `93.5%` Switzerland) produce severe external miscalibration (`Switzerland ECE = 0.321 [0.271–0.373]`, unstable with `n_neg = 8`) that training-only Platt/isotonic calibration cannot resolve; an **oracle** prior-odds sensitivity bound (assuming known test prevalence unavailable before deployment) lowers Switzerland LR ECE to `0.028`. Across fixed thresholds (`0.30–0.70`), recall shifts from `0.925` to `0.615` and specificity from `0.407` to `0.799` for LR.
 
-### 2. Multi-Dataset Native Benchmarks (5×5 Repeated Stratified CV)
+### 2. Secondary Study: Cross-Era Transfer & Feature Harmonization (`N = 1,223`)
+- **1988 US/EU → 2013 Tehran:** Models trained on 1980s US/European cohorts transfer to 2013 Tehran with `ROC-AUC = 0.764` (`95% CI 0.695–0.831`, LR) on 6 harmonized features, whereas single-hospital reverse transfer (`Tehran → UCI-45`) is weaker (`0.591–0.725`).
+- **`restecg` Harmonization Ablation:** Dropping potentially non-equivalent `restecg` **improved 5-site macro ROC-AUC across all 4 models** (`0.767 → 0.769` LR, `0.717 → 0.732` RF, `0.737 → 0.759` HGB, `0.761 → 0.764` XGB).
+
+### 3. Exploratory Benchmarks: Multi-Dataset CV & Follow-Up `time` Leakage
 | Dataset | Best Model | ROC-AUC (Mean ± SD) | PR-AUC | Brier Score |
 |---|---|---:|---:|---:|
 | **UCI-45 Cleveland (`n=303`, 13 feat)** | Logistic Regression | **0.916 ± 0.033** | 0.915 | 0.116 |
 | **UCI-412 Tehran (`n=303`, 55 feat)** | Random Forest / LR | **0.920 ± 0.039** / 0.918 | 0.961 / 0.966 | 0.106 / 0.109 |
-| **UCI-519 Heart Failure (`n=299`, 11 feat, No `time`)** | Random Forest / XGB | **0.785 ± 0.064** / 0.781 | 0.643 / 0.660 | 0.172 |
+| **UCI-519 Heart Failure (No `time`, `11` feat, All-cause mortality)** | Random Forest / XGB | **0.785 ± 0.064** / 0.781 | 0.643 / 0.660 | 0.172 |
 | **UCI-519 Heart Failure (With `time` LEAK)** | Random Forest | *0.906 ± 0.033 (Inflated)* | *0.824* | *0.118* |
 | **ESL SAHeart (`n=462`, 9 feat)** | Logistic Regression | **0.776 ± 0.042** | 0.657 | 0.180 |
 
-### 3. Follow-Up Time Leakage & Calibration Insights
-- **Follow-Up Time Leakage:** Including follow-up `time` in UCI-519 Heart Failure artificially inflates 5×5 CV ROC-AUC by **+0.12 to +0.16** (`0.785 → 0.906` RF; `0.731 → 0.895` HGB).
-- **Prevalence-Shift Calibration:** Extreme prevalence shifts (`36.1%` Hungarian → `93.5%` Switzerland, `71.3%` Tehran) produce severe external miscalibration (`ECE = 0.321–0.363` on Tehran, `0.321–0.339` on Switzerland) that training-only Platt/isotonic calibration cannot fix. Bayes prior-odds adjustment (oracle sensitivity bound) reduces Switzerland ECE from `0.321` to `0.028` and Tehran LR ECE from `0.341` to `0.220`.
+- **Follow-Up Time Leakage:** Including follow-up `time` in `UCI-519` Heart Failure artificially inflates 5×5 CV ROC-AUC by **+0.11 to +0.16** (`0.785 → 0.906` RF; `0.731 → 0.895` HGB).
 
 ---
 
@@ -103,7 +105,8 @@ cross-hospital-heart-disease-ml/
 │   ├── download_data.py                 # Official downloads + SHA-256 verification
 │   ├── validate_data.py                 # UCI-45 schema, missingness, zero & duplicate audits
 │   ├── run_advanced_analysis.py         # Prevalence-shift & paired bootstrap statistical tests
-│   └── generate_report.py               # Verifies all 28 output tables & cohort counts
+│   ├── run_audit_extensions.py          # Dummy baselines, restecg ablation, thresholds & calibration CIs
+│   └── generate_report.py               # Verifies all 32 output tables & cohort counts
 ├── src/
 │   ├── data_loader.py                   # UCI-45 hospital loader & audits
 │   ├── multi_dataset_loader.py          # UCI-412, UCI-519, ESL SAHeart & CAD harmonization
@@ -111,7 +114,7 @@ cross-hospital-heart-disease-ml/
 │   ├── multi_dataset_visualization.py   # Figures 15-19 (PNG + PDF)
 │   ├── preprocessing.py                 # ZeroToNanTransformer, imputation & OHE
 │   ├── validation.py                    # RepeatedStratifiedKFold & LOHO splitters
-│   ├── models.py                        # LR, RF, HGB, XGBoost + SMOTENC ImbPipeline
+│   ├── models.py                        # Dummy, LR, RF, HGB, XGBoost + SMOTENC ImbPipeline
 │   ├── training.py                      # UCI-45 within-site, LOHO, imbalance & calibration
 │   ├── evaluation.py                    # Metrics, ECE, calibration slope/intercept, bootstrap CIs
 │   ├── calibration.py                   # Uncalibrated, sigmoid, isotonic & prior-shift adjustment
@@ -119,9 +122,9 @@ cross-hospital-heart-disease-ml/
 │   ├── subgroup_analysis.py             # Exploratory age/sex/site evaluation
 │   ├── visualization.py                 # Figures 1-14 (PNG + PDF)
 │   └── utils.py                         # Logging, seeds & environment capture
-├── tests/                               # 20 automated unit, harmonization & leakage tests
+├── tests/                               # 22 automated unit, harmonization & leakage tests
 ├── notebooks/                           # 5 executed Jupyter notebooks (01 to 05)
-└── results/                             # 28 CSV/JSON tables, 20 PNG+PDF figure sets & logs
+└── results/                             # 32 CSV/JSON tables, 20 PNG+PDF figure sets & logs
 ```
 
 ---

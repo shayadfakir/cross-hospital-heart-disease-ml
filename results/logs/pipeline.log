@@ -101,3 +101,17 @@
 2026-12-09 10:25:12,169 | INFO | cross_hospital_ml | Stage 8c/9: Loading cached Multi-Dataset experiment results
 2026-12-09 10:25:12,190 | INFO | cross_hospital_ml | Stage 9/9: Generating publication-quality PNG & PDF figures
 2026-12-09 10:25:30,115 | INFO | cross_hospital_ml | Pipeline completed successfully. Generated 20 figure sets.
+2026-12-09 10:48:27,718 | INFO | cross_hospital_ml | Starting cross-hospital-heart-disease-ml pipeline (seed=42, force=False)
+2026-12-09 10:48:27,874 | INFO | cross_hospital_ml | Stage 1/9: Downloading / verifying official UCI Heart Disease dataset
+2026-12-09 10:48:27,892 | INFO | cross_hospital_ml | Stage 2/9: Validating schema, missingness, zeros, and duplicates
+2026-12-09 10:48:28,327 | INFO | cross_hospital_ml | Stage 3/9: Loading cached Within-Hospital CV results
+2026-12-09 10:48:28,333 | INFO | cross_hospital_ml | Stage 4/9: Loading cached LOHO results & models
+2026-12-09 10:48:29,365 | INFO | cross_hospital_ml | Stage 5/9: Loading cached Class Imbalance results
+2026-12-09 10:48:29,370 | INFO | cross_hospital_ml | Stage 6/9: Loading cached Calibration results
+2026-12-09 10:48:29,382 | INFO | cross_hospital_ml | Stage 7/9: Loading cached SHAP Explainability results
+2026-12-09 10:48:29,399 | INFO | cross_hospital_ml | Stage 8/9: Loading cached Subgroup results
+2026-12-09 10:48:29,403 | INFO | cross_hospital_ml | Stage 8b/9: Loading cached Prevalence-Shift Sensitivity & Paired Bootstrap results
+2026-12-09 10:48:29,408 | INFO | cross_hospital_ml | Stage 8c/9: Loading cached Multi-Dataset experiment results
+2026-12-09 10:48:29,471 | INFO | cross_hospital_ml | Stage 8d/9: Loading cached Audit Extension results
+2026-12-09 10:48:29,471 | INFO | cross_hospital_ml | Stage 9/9: Generating publication-quality PNG & PDF figures
+2026-12-09 10:49:13,391 | INFO | cross_hospital_ml | Pipeline completed successfully. Generated 20 figure sets.

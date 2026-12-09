@@ -305,7 +305,7 @@ def summarize_all_cohorts(
         ("UCI_45_HeartDisease", "switzerland", "1988 (Switzerland)", "Angiographic CAD (num>0)", 13, df_uci45[df_uci45["hospital"] == "switzerland"]),
         ("UCI_45_HeartDisease", "va", "1988 (USA VA)", "Angiographic CAD (num>0)", 13, df_uci45[df_uci45["hospital"] == "va"]),
         ("UCI_412_ZAlizadehSani", "tehran_2013", "2013 (Iran)", "Angiographic CAD (Cath=Cad)", 55, df_tehran_raw),
-        ("UCI_519_HeartFailure", "faisalabad_2020", "2020 (Pakistan)", "Mortality (DEATH_EVENT)", 11, df_hf),
+        ("UCI_519_HeartFailure", "faisalabad_2020", "2020 (Pakistan)", "All-cause mortality (DEATH_EVENT)", 11, df_hf),
         ("ESL_SAHeart", "western_cape_sa", "1983 (South Africa)", "Coronary Heart Disease (chd)", 9, df_sa),
     ]
     rows = []

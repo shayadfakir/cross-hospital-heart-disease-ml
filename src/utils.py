@@ -77,6 +77,7 @@ def get_environment_info() -> dict[str, Any]:
         "requests",
         "joblib",
         "pytest",
+        "openpyxl",
     ]
     versions: dict[str, str] = {}
     for pkg in packages:

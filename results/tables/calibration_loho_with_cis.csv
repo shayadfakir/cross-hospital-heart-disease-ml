@@ -1,0 +1,49 @@
+held_out_hospital,model,calibration_method,n_samples,n_negative,brier_score,brier_ci_low,brier_ci_high,ece,ece_ci_low,ece_ci_high,cal_intercept,cal_slope,small_sample_warning
+cleveland,logistic_regression,uncalibrated,303,164,0.185,0.161,0.2084,0.1424,0.1072,0.1924,-0.9319,1.1571,
+cleveland,logistic_regression,sigmoid,303,164,0.19,0.1654,0.2149,0.1618,0.1206,0.2107,-1.0637,1.1401,
+cleveland,logistic_regression,isotonic,303,164,0.196,0.1679,0.2241,0.1659,0.1296,0.2185,-0.9975,0.9475,
+cleveland,random_forest,uncalibrated,303,164,0.1848,0.1663,0.2033,0.1538,0.1179,0.2023,-0.9409,1.7454,
+cleveland,random_forest,sigmoid,303,164,0.18,0.156,0.2044,0.1361,0.106,0.1878,-0.9021,1.2489,
+cleveland,random_forest,isotonic,303,164,0.1857,0.1588,0.2135,0.1351,0.1021,0.1887,-0.8088,1.0389,
+cleveland,hist_gradient_boosting,uncalibrated,303,164,0.166,0.1426,0.189,0.0847,0.0674,0.144,-0.5332,1.084,
+cleveland,hist_gradient_boosting,sigmoid,303,164,0.1859,0.1636,0.2086,0.1623,0.1272,0.2099,-1.0251,1.3917,
+cleveland,hist_gradient_boosting,isotonic,303,164,0.1885,0.1627,0.2153,0.1396,0.1138,0.195,-0.8514,1.0676,
+cleveland,xgboost,uncalibrated,303,164,0.1771,0.1527,0.2009,0.1039,0.0737,0.1563,-0.6208,1.0203,
+cleveland,xgboost,sigmoid,303,164,0.1868,0.1623,0.2111,0.1481,0.116,0.1968,-0.9532,1.2976,
+cleveland,xgboost,isotonic,303,164,0.1916,0.1654,0.2178,0.1372,0.1118,0.1962,-0.8565,1.0923,
+hungarian,logistic_regression,uncalibrated,294,188,0.1535,0.1321,0.177,0.1589,0.1271,0.2016,-1.1831,1.3483,
+hungarian,logistic_regression,sigmoid,294,188,0.1786,0.1561,0.2025,0.2114,0.1748,0.2556,-1.6404,1.4357,
+hungarian,logistic_regression,isotonic,294,188,0.176,0.1507,0.2029,0.1927,0.1578,0.2385,-1.4534,1.1416,
+hungarian,random_forest,uncalibrated,294,188,0.1712,0.1526,0.1911,0.1844,0.1539,0.2339,-1.353,1.7266,
+hungarian,random_forest,sigmoid,294,188,0.176,0.1528,0.2012,0.2044,0.1678,0.2491,-1.5536,1.3495,
+hungarian,random_forest,isotonic,294,188,0.1737,0.1481,0.2006,0.1898,0.1483,0.2355,-1.3846,1.0842,
+hungarian,hist_gradient_boosting,uncalibrated,294,188,0.1615,0.1368,0.1872,0.1338,0.1042,0.1884,-0.9098,1.0708,
+hungarian,hist_gradient_boosting,sigmoid,294,188,0.1782,0.1555,0.2015,0.192,0.1526,0.2375,-1.41,1.4297,
+hungarian,hist_gradient_boosting,isotonic,294,188,0.1717,0.1455,0.1984,0.1674,0.1316,0.2156,-1.0504,0.9198,
+hungarian,xgboost,uncalibrated,294,188,0.1595,0.1347,0.1832,0.1177,0.0877,0.1673,-0.7982,1.0839,
+hungarian,xgboost,sigmoid,294,188,0.1768,0.1527,0.2015,0.1845,0.1479,0.2336,-1.3366,1.3646,
+hungarian,xgboost,isotonic,294,188,0.168,0.1427,0.1946,0.1587,0.1243,0.2074,-1.0962,1.0479,
+switzerland,logistic_regression,uncalibrated,123,8,0.1965,0.1576,0.2328,0.3211,0.2714,0.3731,2.691,0.8177,n_negative < 20 (unstable)
+switzerland,logistic_regression,sigmoid,123,8,0.183,0.1446,0.2205,0.2983,0.25,0.3514,2.5859,0.7349,n_negative < 20 (unstable)
+switzerland,logistic_regression,isotonic,123,8,0.1852,0.1433,0.2257,0.2937,0.2437,0.3478,2.6781,0.4984,n_negative < 20 (unstable)
+switzerland,random_forest,uncalibrated,123,8,0.1912,0.1604,0.2196,0.3391,0.2948,0.3861,2.6542,1.2666,n_negative < 20 (unstable)
+switzerland,random_forest,sigmoid,123,8,0.1739,0.1374,0.2083,0.2908,0.2413,0.3428,2.5418,0.8959,n_negative < 20 (unstable)
+switzerland,random_forest,isotonic,123,8,0.1695,0.1316,0.2067,0.2805,0.2297,0.3319,2.5665,0.7422,n_negative < 20 (unstable)
+switzerland,hist_gradient_boosting,uncalibrated,123,8,0.1926,0.1583,0.2276,0.3268,0.28,0.3777,2.662,0.9062,n_negative < 20 (unstable)
+switzerland,hist_gradient_boosting,sigmoid,123,8,0.1817,0.1482,0.2147,0.3202,0.2757,0.3678,2.6284,1.0015,n_negative < 20 (unstable)
+switzerland,hist_gradient_boosting,isotonic,123,8,0.1726,0.1355,0.2092,0.2945,0.2473,0.347,2.5936,0.7337,n_negative < 20 (unstable)
+switzerland,xgboost,uncalibrated,123,8,0.1925,0.1586,0.2276,0.3287,0.2835,0.3787,2.6752,0.9417,n_negative < 20 (unstable)
+switzerland,xgboost,sigmoid,123,8,0.1777,0.1427,0.2142,0.306,0.2597,0.3544,2.5951,0.9104,n_negative < 20 (unstable)
+switzerland,xgboost,isotonic,123,8,0.1688,0.1329,0.207,0.2894,0.2434,0.3376,2.5978,0.7935,n_negative < 20 (unstable)
+va,logistic_regression,uncalibrated,200,51,0.1757,0.1469,0.2068,0.1175,0.085,0.1792,0.6391,0.6821,
+va,logistic_regression,sigmoid,200,51,0.1709,0.1417,0.2028,0.0995,0.0772,0.1662,0.5394,0.6506,
+va,logistic_regression,isotonic,200,51,0.1738,0.1425,0.2065,0.1165,0.0824,0.1742,0.6183,0.3893,
+va,random_forest,uncalibrated,200,51,0.1812,0.1542,0.2106,0.1348,0.0993,0.1962,0.7255,0.6596,
+va,random_forest,sigmoid,200,51,0.1744,0.1456,0.2072,0.1075,0.0768,0.1678,0.5852,0.6327,
+va,random_forest,isotonic,200,51,0.1789,0.1472,0.2158,0.134,0.0961,0.193,0.6018,0.5105,
+va,hist_gradient_boosting,uncalibrated,200,51,0.1996,0.1677,0.2332,0.1443,0.1081,0.2104,0.8235,0.5045,
+va,hist_gradient_boosting,sigmoid,200,51,0.1947,0.1636,0.2266,0.139,0.1078,0.2027,0.7858,0.5576,
+va,hist_gradient_boosting,isotonic,200,51,0.2045,0.1708,0.2399,0.161,0.1203,0.2228,0.7857,0.39,
+va,xgboost,uncalibrated,200,51,0.2221,0.1847,0.2604,0.1879,0.1439,0.2535,0.8611,0.3588,
+va,xgboost,sigmoid,200,51,0.2032,0.1713,0.2367,0.1449,0.1109,0.2081,0.8304,0.5369,
+va,xgboost,isotonic,200,51,0.2156,0.1811,0.252,0.2057,0.1557,0.2662,0.7968,0.3505,
